@@ -10,9 +10,9 @@ sudo mv kops /usr/local/bin/kops
 chmod +x kubectl
 mv kubectl /usr/local/bin/kubectl
 
-aws s3api create-bucket --bucket mustafa.project.flm.k8s.local --region us-east-1
-aws s3api put-bucket-versioning --bucket mustafa.project.flm.k8s.local --region us-east-1 --versioning-configuration Status=Enabled
 
-export KOPS_STATE_STORE=s3://tanishq.project.flm.k8s.local
+
+
+export KOPS_STATE_STORE=s3://tanishq.2026.flm
 kops create cluster --name tanishq.k8s.local --zones ap-southeast-2a,ap-southeast-2b --control-plane-size c7i-flex.large --control-plane-volume-size=30 --node-count=3 --node-size t3.micro --node-volume-size=20 --image=ami-0b987af074c2b722b
 kops update cluster --name tanishq.k8s.local --yes --admin
